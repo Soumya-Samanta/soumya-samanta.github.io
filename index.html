@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Soumya Samanta — Electrical Engineering</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #121c2e;
+      --ink: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border: #23324d;
+      --hero-grad: linear-gradient(135deg, #071326 0%, #13315c 100%);
+      --nav-bg: rgba(18, 28, 46, 0.96);
+      --card-bg: #0f1828;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header.site-header {
+      background: var(--hero-grad);
+      color: #fff;
+      padding: 36px 20px 26px;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; }
+    .hero { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.8rem, 3.5vw, 2.5rem); letter-spacing: -0.02em; }
+    .hero p { margin: 2px 0; color: rgba(255,255,255,0.9); }
+    .quote {
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-left: 3px solid #f3c677;
+      background: rgba(255,255,255,0.08);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+    }
+
+    nav.tabbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--nav-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .tabbar-inner {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+    .tablist {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.92rem;
+      padding: 8px 14px;
+      border-radius: 10px 10px 0 0;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { background: var(--accent-soft); color: var(--accent); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+
+    main { padding: 28px 20px 64px; }
+    .tabpanel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .tabpanel.active { display: block; }
+    .tabpanel h2 { margin: 0 0 14px; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 12px; }
+    .stat { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+    .stat strong { display: block; font-size: 1.5rem; color: var(--accent); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip { background: var(--accent-soft); color: var(--accent); padding: 5px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 500; }
+
+    .profile-box {
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card-bg);
+    }
+    .profile-box h3 { margin: 0 0 10px; font-size: 1rem; }
+    .profile-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-profile {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-profile:hover { text-decoration: none; transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-scholar { background: #1d4ed8; }
+    .btn-tezu { background: #0f766e; }
+    .btn-rg { background: #0284c7; }
+    .btn-scopus { background: #c2410c; }
+    .btn-linkedin { background: #0369a1; }
+    .btn-wos { background: #6d28d9; }
+
+    .timeline-item { padding: 10px 0 10px 16px; border-left: 2px solid var(--accent); margin-left: 6px; }
+    .timeline-item + .timeline-item { margin-top: 10px; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+
+    /* Teaching tab: structured theory and laboratory course groups. */
+    #panel-teaching .grid-2 { align-items: start; gap: 18px; }
+    .course-group {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card-bg);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.045);
+    }
+    .course-group h3 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.08rem;
+    }
+    .course-group h3::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      flex: 0 0 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .course-group ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .course-group li {
+      padding: 4px 0;
+    }
+    @media (max-width: 620px) {
+      .course-group { padding: 14px; }
+    }
+
+    /* Projects tab: structured cards matching Students tab bullets. */
+    #panel-projects .grid-2 { align-items: start; gap: 18px; }
+    .project-group {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card-bg);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.045);
+    }
+    .project-group h3 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.08rem;
+    }
+    .project-group h3::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      flex: 0 0 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .project-entry {
+      position: relative;
+      margin: 0 0 10px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      border-left: 3px solid var(--accent);
+      background: var(--bg, transparent);
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+    .project-entry:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 16px rgba(0, 0, 0, 0.07);
+    }
+    .project-entry > strong { display: block; font-size: 0.98rem; line-height: 1.4; }
+    .project-entry ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .project-entry li { padding: 2px 0; }
+    .project-entry li strong { color: var(--ink); font-weight: 600; }
+    @media (max-width: 620px) {
+      .project-group { padding: 14px; }
+      .project-entry { padding: 12px; }
+    }
+
+    /* Students tab: structured scholar and cohort cards. */
+    #panel-students .grid-2 { align-items: start; gap: 18px; }
+    .student-group {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card-bg);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.045);
+    }
+    .student-group h3 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.08rem;
+    }
+    .student-group h3::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      flex: 0 0 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .student-year {
+      display: inline-block;
+      margin: 8px 0 10px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .student-entry {
+      position: relative;
+      margin: 0 0 10px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      border-left: 3px solid var(--accent);
+      background: var(--bg, transparent);
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+    .student-entry:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 16px rgba(0, 0, 0, 0.07);
+    }
+    .student-entry > strong { display: block; font-size: 0.98rem; line-height: 1.4; }
+    .student-entry .meta { display: block; margin-top: 4px; font-size: 0.84rem; }
+    .student-entry .research {
+      display: block;
+      margin: 10px 0 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .student-entry .research strong { color: var(--accent); }
+    .student-entry .research + .meta { margin-top: 8px; }
+    @media (max-width: 620px) {
+      .student-group { padding: 14px; }
+      .student-entry { padding: 12px; }
+    }
+
+    /* Awards & Activities tabs: structured cards matching Students/Projects tabs. */
+    #panel-awards .grid-2 { align-items: start; gap: 18px; }
+    .info-group {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card-bg);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.045);
+    }
+    .info-group + .info-group { margin-top: 18px; }
+    #panel-awards .info-group + .info-group { margin-top: 0; }
+    .info-group h3 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.08rem;
+    }
+    .info-group h3::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      flex: 0 0 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .info-entry {
+      position: relative;
+      margin: 0 0 10px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      border-left: 3px solid var(--accent);
+      background: var(--bg, transparent);
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+    .info-entry:last-child { margin-bottom: 0; }
+    .info-entry:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 16px rgba(0, 0, 0, 0.07);
+    }
+    .info-entry > strong { display: block; font-size: 0.96rem; line-height: 1.45; }
+    .info-entry .meta { display: block; margin-top: 4px; font-size: 0.85rem; }
+    .info-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+    }
+    .info-list li {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      border-left: 3px solid var(--accent);
+      background: var(--bg, transparent);
+      font-size: 0.92rem;
+    }
+    .activities-stack { display: grid; gap: 18px; }
+    @media (max-width: 620px) {
+      .info-group { padding: 14px; }
+      .info-entry, .info-list li { padding: 11px 12px; }
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .filters button {
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .filters button.active { background: var(--accent); color: #071326; border-color: var(--accent); font-weight: 600; }
+    .pub-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .pub-item { padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--card-bg); }
+    .pub-tag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); margin-right: 8px; }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 24px 16px 40px; }
+    .research { display: inline-block; margin: 6px 0 4px; padding: 6px 10px; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; font-size: 0.92rem; }
+    .research strong { color: var(--accent); }
+    .research + .meta { display: block; }
+    .research-highlight { margin: 14px 0; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--card-bg); }
+    .research-highlight h3 { margin: 0 0 14px; font-size: 1.05rem; }
+    .research-highlight .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .research-highlight .chip {
+      position: relative; display: flex; align-items: center; min-height: 58px; padding: 12px 14px 12px 42px;
+      background: var(--card-bg); color: var(--ink); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+      border-radius: 10px; font-size: 0.9rem; line-height: 1.6;
+    }
+    .research-highlight .chip::before {
+      content: "↗";
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    @media (max-width: 620px) {
+      .research-highlight .chips { grid-template-columns: 1fr; }
+    }
+    .project-entry p { margin: 8px 0 0; font-size: 0.92rem; }
+    .project-entry .meta { display: block; margin-top: 4px; }
+    #pubList { counter-reset: pub; }
+    .pub-year { margin-top: 10px; font-weight: 700; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    #pubList .pub-item { counter-increment: pub; position: relative; padding-left: 48px; line-height: 1.6; border-left: 3px solid var(--accent); }
+    #pubList .pub-item::before { content: counter(pub); position: absolute; left: 14px; top: 12px; font-weight: 700; color: var(--muted); }
+    #pubList a { font-weight: 600; }
+    .filters button { border-radius: 999px; }
+    #panel-home .timeline-item { margin: 0 0 10px; padding: 12px 14px; background: var(--card-bg); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; line-height: 1.6; }
+    .pub-bio { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; background: var(--accent-soft); font-weight: 500; line-height: 1.6; }
+    .bio { box-sizing: border-box; width: 100%; margin: 16px 0 0; padding: 12px 14px; background: var(--card-bg); color: var(--ink); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; font-size: 1.05rem; line-height: 1.6; }
+    .hero-quote { margin: 12px 0 0; padding-left: 22px; font-style: italic; color: rgba(255,255,255,0.88); }
+    .btn-orcid { background: #4d7c0f; }
+    .news, .join { margin-top: 18px; padding: 14px 18px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; background: var(--card-bg); }
+    .news h3, .join h3 { margin: 0 0 8px; font-size: 1rem; }
+    .news ul { margin: 0; padding-left: 18px; }
+    @media (max-width: 620px) { .bio { font-size: 0.95rem; } .hero-quote { font-size: 0.9rem; padding-left: 12px; } }
+    .profile-photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,0.8); }
+    .news { border: 2px solid #f59e0b; border-left-width: 6px; background: rgba(245,158,11,0.14); }
+    .news h3 { color: inherit; }
+    .join { border: 2px solid #10b981; border-left-width: 6px; background: rgba(16,185,129,0.14); }
+    @media (min-width: 621px) {
+      .site-header .hero { justify-content: flex-start; align-items: center; gap: 18px; }
+      .hero > .profile-photo + div { margin-right: auto; }
+    }
+    .mail-list { width: fit-content; --mail-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E"); }
+    .mail-chip { display: block; margin: 6px 0; padding: 4px 12px; border-radius: 999px; background: rgba(254,240,138,0.10); color: #fef9c3; border: 1px solid rgba(254,240,138,0.35); font-size: 0.8rem; font-style: italic; font-weight: 600; line-height: 1.5; text-align: left; text-decoration: none; }
+    .mail-chip:hover { background: rgba(254,240,138,0.20); }
+    .mail-chip::before { content: ""; display: inline-block; width: 1.15em; height: 1.15em; margin-right: 8px; vertical-align: -0.2em; background: currentColor; -webkit-mask: var(--mail-icon) center / contain no-repeat; mask: var(--mail-icon) center / contain no-repeat; }
+    .mail-chip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="hero">
+        <img class="profile-photo" src="data:image/jpeg;base64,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" alt="Dr. Soumya Samanta" onerror="this.remove()">
+        <div>
+          <h1>Dr. Soumya Samanta</h1>
+          <p>Assistant Professor · Department of Electrical Engineering, Tezpur University (Assam, India)</p>
+          <p class="meta" style="color: rgba(255,255,255,0.8);">B.Tech (WBUT) · M.Tech (NIT Silchar) · Ph.D. (NIT Silchar) · GATE 2011</p>
+        </div>
+        <div class="mail-list">
+          <a href="mailto:soumya@tezu.ernet.in" class="mail-chip">soumya@tezu.ernet.in</a>
+          <a href="mailto:soumya@tezu.ac.in" class="mail-chip">soumya@tezu.ac.in</a>
+        </div>
+      </div>
+      <p class="bio">Dr. Soumya Samanta, an academician and IET Premium Award-recipient researcher, serves as an Assistant Professor in the Department of Electrical Engineering at Tezpur University, working on innovation in next-generation microgrids and e-mobility.</p>
+      <p class="hero-quote">“Don’t judge the future of a person based on his present conditions, because time has the power to change black coal to shiny diamond.”</p>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="Primary sections">
+    <div class="wrap tabbar-inner">
+      <div class="tablist" role="tablist">
+        <button class="tab-btn" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-tab="home">Home</button>
+        <button class="tab-btn" role="tab" id="tab-teaching" aria-controls="panel-teaching" aria-selected="false" data-tab="teaching">Teaching</button>
+        <button class="tab-btn" role="tab" id="tab-publications" aria-controls="panel-publications" aria-selected="false" data-tab="publications">Publications</button>
+        <button class="tab-btn" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" data-tab="projects">Projects</button>
+        <button class="tab-btn" role="tab" id="tab-students" aria-controls="panel-students" aria-selected="false" data-tab="students">Students</button>
+        <button class="tab-btn" role="tab" id="tab-awards" aria-controls="panel-awards" aria-selected="false" data-tab="awards">Awards</button>
+        <button class="tab-btn" role="tab" id="tab-activities" aria-controls="panel-activities" aria-selected="false" data-tab="activities">Activities</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="tabpanel active" role="tabpanel" id="panel-home" aria-labelledby="tab-home">
+      <h2>Home & Research Focus</h2>
+      <p>12+ years of academic and teaching experience across central and state institutions in India.</p>
+      <div class="research-highlight">
+        <h3>Research Areas</h3>
+        <div class="chips">
+          <span class="chip">Renewable Energy Integration</span>
+          <span class="chip">Microgrid Control & Power Management</span>
+          <span class="chip">Inertia Emulation & Damping</span>
+          <span class="chip">Electric Vehicles & Machine Drives</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>14</strong><span>Journal Papers</span></div>
+        <div class="stat"><strong>8</strong><span>Conference Papers</span></div>
+        <div class="stat"><strong>1</strong><span>Book / Chapter</span></div>
+        <div class="stat"><strong>12+ Yrs</strong><span>Experience</span></div>
+      </div>
+
+      <div class="news">
+        <h3>Recent News</h3>
+        <ul>
+          <li><strong>July 2026:</strong> Ms. Snigdha Sircar joined as a Ph.D. scholar (Electrical Machine Drives).</li>
+          <li><strong>March 2026:</strong> Refresher course at MMTTC, Tezpur University.</li>
+          <li><strong>December 2025:</strong> Paper on field-oriented control of a single-phase induction motor at IEEE STPEC, NIT Goa.</li>
+          <li><strong>2025:</strong> Journal article on a solar–wind hybrid system in <em>Energy Exploration &amp; Exploitation</em>.</li>
+        </ul>
+      </div>
+
+      <div class="profile-box">
+        <h3>Research Profiles</h3>
+        <div class="profile-buttons">
+          <a class="btn-profile btn-scholar" href="https://scholar.google.com/citations?user=2pcUqakAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+          <a class="btn-profile btn-rg" href="https://www.researchgate.net/profile/Soumya-Samanta-3" target="_blank" rel="noopener">ResearchGate</a>
+          <a class="btn-profile btn-linkedin" href="https://www.linkedin.com/in/soumya-samanta-312061116/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn-profile btn-wos" href="https://www.webofscience.com/wos/author/record/AAW-9880-2020" target="_blank" rel="noopener">Web of Science</a>
+          <a class="btn-profile btn-orcid" href="https://orcid.org/0000-0003-1459-9352" target="_blank" rel="noopener">ORCID</a>
+          <a class="btn-profile btn-scopus" href="https://www.scopus.com/authid/detail.uri?authorId=57193081266" target="_blank" rel="noopener">Scopus</a>
+          <a class="btn-profile btn-tezu" href="https://www.tezu.ernet.in/dee/people/staff/teaching/ss.html" target="_blank" rel="noopener">TEZU Faculty Page</a>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 20px;">
+        <div>
+          <h3>Experience</h3>
+          <div class="timeline-item"><strong>Assistant Professor</strong> (12/2021–Present)<div class="meta">Tezpur University</div></div>
+          <div class="timeline-item"><strong>Assistant Professor</strong> (10/2021–12/2021)<div class="meta">BIT Mesra</div></div>
+          <div class="timeline-item"><strong>Assistant Professor</strong> (01/2018–09/2021)<div class="meta">Assam Engineering College (TEQIP-III)</div></div>
+          <div class="timeline-item"><strong>Assistant Professor</strong> (08/2016–05/2017; 07/2013–02/2015)<div class="meta">NIT Silchar</div></div>
+          <div class="timeline-item"><strong>Assistant Professor</strong> (02/2015–02/2016)<div class="meta">Mizoram University</div></div>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <div class="timeline-item"><strong>Ph.D. in Microgrid Control</strong> (2014–2019)<div class="meta">NIT Silchar — Inertia Enhancement and Damping Improvement of a DC Microgrid</div></div>
+          <div class="timeline-item"><strong>M.Tech in Power & Energy Systems</strong> (2011–2013)<div class="meta">NIT Silchar</div></div>
+          <div class="timeline-item"><strong>B.Tech in Electrical Engineering</strong> (2006–2010)<div class="meta">WBUT (MAKAUT)</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabpanel" role="tabpanel" id="panel-teaching" aria-labelledby="tab-teaching">
+      <h2>Teaching</h2>
+      <div class="grid-2">
+        <div class="course-group">
+          <h3>Theory Courses</h3>
+          <ul>
+            <li>Electrical Drives</li>
+            <li>Power Systems-I</li>
+            <li>Renewable Energy Integration</li>
+            <li>Electrical Machines-II</li>
+            <li>Basic Electrical Engineering</li>
+          </ul>
+        </div>
+
+        <div class="course-group">
+          <h3>Laboratory Courses</h3>
+          <ul>
+            <li>Energy and Drives Lab-II</li>
+            <li>Energy and Drives Lab-I</li>
+            <li>Electrical Drives Lab</li>
+            <li>Power System-I Lab</li>
+            <li>Electrical Machine-II Lab</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabpanel" role="tabpanel" id="panel-publications" aria-labelledby="tab-publications">
+      <h2>Publications</h2>
+      <p class="pub-bio">Dr. Samanta has published peer-reviewed journal articles and conference papers with leading publishers, including IEEE, IET, Elsevier, Springer, Taylor &amp; Francis, and SAGE, on microgrid control, virtual inertia, and FPGA-based controllers.</p>
+      <div class="filters" role="group" aria-label="Filter publications">
+        <button data-filter="journal">Journals (14)</button>
+        <button data-filter="conference">Conferences (8)</button>
+        <button data-filter="book">Books</button>
+      </div>
+      <ul class="pub-list" id="pubList">
+        <li class="pub-year" data-type="journal">2025</li>
+        <li class="pub-item" data-type="journal">S. Datta, S. Das, <strong>S. Samanta</strong>, T. S. Ustun, et al., “<a href="https://doi.org/10.1177/01445987241300397" target="_blank" rel="noopener">Implementation and Investigation of a Solar and Wind Energy-Based Grid-Connected Hybrid System with Nine Switch Converter</a>,” <em>Energy Exploration & Exploitation</em>, vol. 43, no. 2, pp. 492–513, 2025.</li>
+        <li class="pub-year" data-type="journal">2024</li>
+        <li class="pub-item" data-type="journal"><strong>S. Samanta</strong>, S. Datta, and B. K. Roy, “<a href="https://doi.org/10.1109/TEC.2023.3343381" target="_blank" rel="noopener">FPGA Implementation of an Inertia Emulation Control Strategy for a DC Microgrid</a>,” <em>IEEE Trans. Energy Conversion</em>, vol. 39, no. 2, pp. 999–1010, 2023/2024.</li>
+        <li class="pub-year" data-type="journal">2023</li>
+        <li class="pub-item" data-type="journal">B. Datta, S. Adhikari, S. Datta, S. Lalngaihawma, and <strong>S. Samanta</strong>, “<a href="https://link.springer.com/article/10.1007/s42835-022-01292-z" target="_blank" rel="noopener">Real-Time Simulation of a Wind-Solar-Battery Based Microgrid System</a>,” <em>J. Electr. Eng. Technol.</em>, vol. 18, no. 3, pp. 2087–2102, 2023.</li>
+        <li class="pub-year" data-type="journal">2022</li>
+        <li class="pub-item" data-type="journal"><strong>S. Samanta</strong>, J. P. Mishra, and B. K. Roy, “<a href="https://www.tandfonline.com/doi/abs/10.1080/03772063.2020.1754932" target="_blank" rel="noopener">Inertia Enhancement of an Isolated DC Microgrid Using Hierarchical Virtual Inertia Control</a>,” <em>IETE J. Res.</em>, vol. 68, no. 5, pp. 3149–3157, 2022.</li>
+        <li class="pub-year" data-type="journal">2021</li>
+        <li class="pub-item" data-type="journal"><strong>S. Samanta</strong>, S. Barman, J. P. Mishra, P. Roy, and B. K. Roy, “<a href="https://doi.org/10.1177/0142331220960828" target="_blank" rel="noopener">Energy Management and Damping Improvement of a DC Microgrid with Constant Power Load Using Interconnection and Damping Assignment-Passivity Based Control</a>,” <em>Trans. Inst. Meas. Control</em>, vol. 43, no. 7, pp. 1545–1559, 2021.</li>
+        <li class="pub-year" data-type="journal">2020</li>
+        <li class="pub-item" data-type="journal"><strong>S. Samanta</strong>, S. Barman, J. P. Mishra, P. Roy, and B. K. Roy, “<a href="https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/iet-gtd.2019.1075" target="_blank" rel="noopener">Design of an Interconnection and Damping Assignment-Passivity Based Control Technique for Energy Management and Damping Improvement of a DC Microgrid</a>,” <em>IET Gener. Transm. Distrib.</em>, vol. 14, no. 11, pp. 2082–2091, 2020.</li>
+        <li class="pub-item" data-type="journal"><strong>S. Samanta</strong>, J. P. Mishra, and B. K. Roy, “<a href="https://digital-library.theiet.org/content/journals/10.1049/iet-stg.2019.0206" target="_blank" rel="noopener">Isochronous Control of a Virtual Synchronous Generator Using Inertia and Excitation Emulations with Restoration Control in a Standalone Microgrid</a>,” <em>IET Smart Grid</em>, vol. 3, no. 6, pp. 814–824, 2020.</li>
+        <li class="pub-year" data-type="journal">2019</li>
+        <li class="pub-item" data-type="journal"><strong>S. Samanta</strong>, J. P. Mishra, and B. K. Roy, “<a href="https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/iet-gtd.2019.0187" target="_blank" rel="noopener">AC Load Bus Frequency Control of a DC Microgrid Based on DC Voltage Regulation Using Inertia Emulation and Economic Power Management</a>,” <em>IET Gener. Transm. Distrib.</em>, vol. 13, no. 22, pp. 5117–5128, 2019.</li>
+        <li class="pub-item" data-type="journal"><strong>S. Samanta</strong>, J. P. Mishra, and B. K. Roy, “<a href="https://www.sciencedirect.com/science/article/pii/S0045790618312631" target="_blank" rel="noopener">Implementation of a Virtual Inertia Control for Inertia Enhancement of a DC Microgrid Under Both Grid Connected and Isolated Operation</a>,” <em>Comput. Electr. Eng.</em>, vol. 76, pp. 283–298, 2019.</li>
+        <li class="pub-item" data-type="journal">S. Datta, S. Deb, <strong>S. Samanta</strong>, N. P. Maity, R. Maity, and S. Adhikari, “Power Management of a Solar-Battery Based Stand-Alone System Using Adaptive Neuro Fuzzy Inference System Based Controller,” <em>WSEAS Trans. Power Syst.</em>, vol. 14, pp. 145–155, 2019.</li>
+        <li class="pub-year" data-type="journal">2018</li>
+        <li class="pub-item" data-type="journal"><strong>S. Samanta</strong>, J. P. Mishra, and B. K. Roy, “<a href="https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/iet-epa.2017.0770" target="_blank" rel="noopener">Virtual DC Machine: An Inertia Emulation and Control Technique for a Bidirectional DC-DC Converter in a DC Microgrid</a>,” <em>IET Electr. Power Appl.</em>, vol. 12, no. 6, pp. 874–884, 2018.</li>
+        <li class="pub-item" data-type="journal"><strong>S. Samanta</strong>, J. P. Mishra, and B. K. Roy, “<a href="https://www.jardcs.org/backissues/abstract.php?archiveid=3043" target="_blank" rel="noopener">Hierarchical Virtual Inertia Control of a Grid Connected Inverter Interfaced DC Micro Grid to Regulate the DC Bus Voltage</a>,” <em>J. Adv. Res. Dyn. Control Syst.</em>, vol. 10, no. 03-Special, 2018.</li>
+        <li class="pub-item" data-type="journal">S. Barman, <strong>S. Samanta</strong>, J. P. Mishra, P. Roy, and B. K. Roy, “<a href="https://www.sciencedirect.com/science/article/pii/S2405896318302805" target="_blank" rel="noopener">Design and Implementation of an IDA-PBC for a Grid Connected Inverter Used in a Photovoltaic System</a>,” <em>IFAC-PapersOnLine</em>, vol. 51, no. 1, pp. 680–685, 2018.</li>
+        <li class="pub-year" data-type="journal">2016</li>
+        <li class="pub-item" data-type="journal"><strong>S. Samanta</strong>, J. P. Mishra, C. Bhattacharjee, and B. K. Roy, “<a href="https://serialsjournals.com/abstract/20802_cha-30.pdf" target="_blank" rel="noopener">Coordinated Control of an Isolated DC Microgrid with Dynamic Source Variation and Wide Load Fluctuation</a>,” <em>Int. J. Control Theory Appl.</em>, vol. 9, no. 39, pp. 261–270, 2016.</li>
+        <li class="pub-year" data-type="conference">2025</li>
+        <li class="pub-item" data-type="conference">B. B. Buragohain, P. Dutta, and <strong>S. Samanta</strong>, “<a href="https://ieeexplore.ieee.org/document/11490640" target="_blank" rel="noopener">Indirect Field-Oriented Control of a Single-Phase Induction Motor Fed by a Three-Phase Inverter</a>,” <em>IEEE STPEC</em>, NIT Goa, 2025.</li>
+        <li class="pub-year" data-type="conference">2023</li>
+        <li class="pub-item" data-type="conference">A. Roy, C. Datta, Chiranjeev, and <strong>S. Samanta</strong>, “<a href="https://ieeexplore.ieee.org/document/10245569" target="_blank" rel="noopener">Performance Analysis and Control of Bi-Directional Converter-Inverter Interfaced Battery System for Electric Transportation</a>,” <em>IEEE SEFET</em>, pp. 1–6, 2023.</li>
+        <li class="pub-item" data-type="conference">C. Datta et al., “<a href="https://ieeexplore.ieee.org/document/10201507" target="_blank" rel="noopener">Control and Analysis of a Grid Connected Bi-Directional Converter-Inverter Interfaced Battery Energy Storage System</a>,” <em>IEEE ICEPE</em>, 2023.</li>
+        <li class="pub-year" data-type="conference">2022</li>
+        <li class="pub-item" data-type="conference">S. Datta, S. Lalngaihawma, R. Singh, S. Deb, M. S. Devi, <strong>S. Samanta</strong>, and S. Roga, “<a href="https://ieeexplore.ieee.org/document/9909296" target="_blank" rel="noopener">Performance Analysis of a Solar-Battery-Fuel Cell Based Micro-Grid System</a>,” <em>IEEE SEFET</em>, 2022.</li>
+        <li class="pub-item" data-type="conference">Anamika, <strong>S. Samanta</strong>, S. Mishra, and T. Ghosh, “<a href="https://ieeexplore.ieee.org/document/9824092" target="_blank" rel="noopener">Control of DC Microgrid Using Interconnection and Damping Assignment Passivity Based Control Method</a>,” <em>IEEE I2CT</em>, pp. 1–6, 2022.</li>
+        <li class="pub-year" data-type="conference">2021</li>
+        <li class="pub-item" data-type="conference"><strong>S. Samanta</strong>, S. Datta, S. Das, B. K. Roy, and A. Ganguly, “<a href="https://ieeexplore.ieee.org/document/9404503" target="_blank" rel="noopener">Design and FPGA Implementation of an Islanding Detection cum Re-synchronisation Technique for a Grid Connected Inverter in a DC Microgrid</a>,” <em>IEEE ICEPE</em>, 2021.</li>
+        <li class="pub-item" data-type="conference"><strong>S. Samanta</strong>, S. Datta, S. Das, B. K. Roy, and A. Ganguly, “<a href="https://ieeexplore.ieee.org/document/9404466" target="_blank" rel="noopener">Design and FPGA Implementation of a Deloading Control Technique for DC Link Voltage Regulation of a PV System</a>,” <em>IEEE ICEPE</em>, 2021.</li>
+        <li class="pub-item" data-type="conference">S. Datta, <strong>S. Samanta</strong>, S. Deb, K. R. Singh, and S. Adhikari, “<a href="https://ieeexplore.ieee.org/document/9379421" target="_blank" rel="noopener">Performance Analysis of a Grid Connected Solar-PV and PMSG-Wind Energy Based Hybrid System</a>,” <em>IEEE PEDES</em>, 2020/2021.</li>
+      </ul>
+    </section>
+
+    <section class="tabpanel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects">
+      <h2>Sponsored Research Projects</h2>
+      <div class="project-group">
+          <h3>Completed Projects</h3>
+          <div class="project-entry">
+            <strong>Virtual Inertia Emulation and Power Management for a Microgrid</strong>
+            <span class="meta">Principal Investigator · Tezpur University Seed Money Grant, ₹2.00 Lakh · 2022–2023</span>
+            <p>Investigated advanced control algorithms to improve frequency stability, transient response, and coordinated power sharing in renewable-integrated microgrids.</p>
+          </div>
+          <div class="project-entry">
+            <strong>Inertia Emulation in a DC Microgrid</strong>
+            <span class="meta">Principal Investigator · NPIU, MHRD, Govt. of India, ₹9.47 Lakh · 2019–2021</span>
+            <p>Developed and validated virtual inertia and damping enhancement techniques to stabilize DC bus voltage under dynamic source variations and constant power loads.</p>
+          </div>
+      </div>
+    </section>
+
+    <section class="tabpanel" role="tabpanel" id="panel-students" aria-labelledby="tab-students">
+      <h2>Students & Research Group</h2>
+      <div class="grid-2">
+        <div class="student-group">
+          <h3>Ph.D. Scholars</h3>
+          <div class="student-entry">
+            <strong>Ms. Priyanka Nath</strong>
+            <div class="meta">EEP23103 · Ongoing (07/2023–present)</div>
+            <span class="research">Research area: <strong>AI Application in DC Fast Charger and Electric Vehicle Drivetrain</strong></span>
+          </div>
+          <div class="student-entry">
+            <strong>Mr. Nayan Jyoti Pathak</strong>
+            <div class="meta">EEP25103 · Ongoing (07/2025–present)</div>
+            <span class="research">Research area: <strong>Microgrid and Fast Charger</strong></span>
+            <span class="meta">Co-supervisor: Dr. Anish Ahmad</span>
+          </div>
+          <div class="student-entry">
+            <strong>Ms. Snigdha Sircar</strong>
+            <div class="meta">EEPEEA26001 · Ongoing (07/2026–present)</div>
+            <span class="research">Research area: <strong>Electrical Machine Drives</strong></span>
+          </div>
+        </div>
+        <div class="student-group">
+          <h3>M.Tech Students</h3>
+          <h4 class="student-year">2026–27</h4>
+          <div class="student-entry">
+            <strong>Mr. Boikuntha Bikash Buragohain</strong>
+            <div class="meta">EEM25007</div>
+            <span class="research">Research area: <strong>Electric Drives</strong></span>
+          </div>
+          <div class="student-entry">
+            <strong>Mr. Sahil Akhtar</strong>
+            <div class="meta">EEM25002</div>
+            <span class="research">Research area: <strong>Microgrid Control</strong></span>
+          </div>
+          <h4 class="student-year">2025–26</h4>
+          <div class="student-entry">
+            <strong>Ms. Snigdha Sircar</strong>
+            <div class="meta">EEM24001</div>
+            <span class="research">Research area: <strong>BDFRM Control and Its Application in Electric Vehicle</strong></span>
+          </div>
+          <div class="student-entry">
+            <strong>Ms. Liham Wangjen</strong>
+            <div class="meta">EEM24016</div>
+            <span class="research">Research area: <strong>Control of a Microgrid with EV Fast Charger</strong></span>
+            <span class="meta">Co-supervisor: Dr. Rahat Mahboob</span>
+          </div>
+        </div>
+      </div>
+      <div class="join">
+        <h3>Prospective Students</h3>
+        <p>Students interested in research on microgrids, virtual inertia, electric vehicles or machine drives may write to <a href="mailto:soumya@tezu.ernet.in">soumya@tezu.ernet.in</a> with a CV and a short note on their research interest.</p>
+      </div>
+    </section>
+
+    <section class="tabpanel" role="tabpanel" id="panel-awards" aria-labelledby="tab-awards">
+      <h2>Awards & Recognition</h2>
+      <div class="grid-2">
+        <div class="info-group">
+          <h3>Honours & Qualifications</h3>
+          <div class="info-entry">
+            <strong>IET Premium Award (2020)</strong>
+            <div class="meta">Best Journal Paper in <em>IET Electric Power Applications</em></div>
+          </div>
+          <div class="info-entry">
+            <strong>GATE 2011 Qualified</strong>
+            <div class="meta">IIT Madras</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabpanel" role="tabpanel" id="panel-activities" aria-labelledby="tab-activities">
+      <h2>Activities & Academic Service</h2>
+      <div class="activities-stack">
+        <div class="info-group">
+          <h3>Invited Talks & Lectures</h3>
+          <ul class="info-list">
+            <li>Distinguished resource person, A-ESDP, “E-Charging Stations: Infrastructure and Implementation” (programme 10–14 March 2025; lecture on 11 March 2025).</li>
+            <li>Resource person, FDP on “Design, Development and Control of a Microgrid System”, VIT Vellore (29–31 May 2023).</li>
+            <li>Expert lecture, FDP on “Smart Grid Features and Application of IoT, AI, Blockchain and Cybersecurity in Smart Grid”, VIT Vellore (10–14 October 2022).</li>
+            <li>FDP on “Paper and Thesis Drafting using LaTeX Environment”, CMRIT Bengaluru (programme 14–18 February 2022; lectures on 15 February).</li>
+            <li>FDP on “Recent Trends in Electrical Engineering”, Bineswar Brahma Engineering College, Kokrajhar (11 February 2021).</li>
+            <li>FDP on “Non-Conventional Energy Sources, Recent Research Trends”, Tripura Institute of Technology, Agartala (9–10 March 2017).</li>
+          </ul>
+        </div>
+
+        <div class="info-group">
+          <h3>Administrative, Coordination & Jury Roles</h3>
+          <ul class="info-list">
+            <li>Departmental Examination Coordinator, Dept. of Electrical Engineering, Tezpur University (January 2022–present).</li>
+            <li>Departmental Faculty Coordinator of Student Extra Curricular Activity, Tezpur University (February 2022–present).</li>
+            <li>Departmental B.Tech Project Coordinator, Tezpur University (February 2022–present).</li>
+            <li>Departmental Time Table Coordinator, Tezpur University (February 2022–present).</li>
+            <li>Member of BSSC 2022, Autumn 2022.</li>
+            <li>Jury, Internal Hackathon for Smart India Hackathon 2020, Assam Engineering College (7–8 February 2020).</li>
+            <li>Departmental coordinator, GATE classes for final-year students, Assam Engineering College (2019).</li>
+            <li>Departmental coordinator, industry readiness programme, Assam Engineering College (1–14 August 2019).</li>
+            <li>Jury, Robo Soccer and Robo War, Robotics Club, Assam Engineering College (2019).</li>
+            <li>Faculty co-coordinator, clubs and sports events, 21-day Induction Programme, Assam Engineering College (2018, 2019).</li>
+          </ul>
+        </div>
+
+        <div class="info-group">
+          <h3>Workshops & Internship Programmes Organised</h3>
+          <ul class="info-list">
+            <li>One-day National Workshop on “Microgrid Control and Inertia Emulation”, with the Energy Club of Assam Engineering College (27 March 2021).</li>
+            <li>Two 15-day academic internship programmes for 28 students on VHDL design and FPGA implementation using Xilinx Vivado and MATLAB/Simulink (2020 and 2021).</li>
+          </ul>
+        </div>
+
+        <div class="info-group">
+          <h3>Workshops, FDPs & Training Attended</h3>
+          <ul class="info-list">
+            <li>Refresher Course on Enhancing Higher Education through AI, Design Thinking and Technology, MMTTC Tezpur University (online, 13–26 March 2026).</li>
+            <li>Multi-disciplinary Refresher Course on Inclusive Higher Education, MMTTC, Mahatma Gandhi Kashi Vidyapith (online, 16–28 March 2026).</li>
+            <li>CBDE Pedagogy Workshop, Tezpur University (18–19 March 2025; Electrical Drives).</li>
+            <li>Faculty Induction Programme, TLC Tezpur University (online, 1 February–2 March 2022).</li>
+            <li>ATAL FDP on Electrical & Computer Engineering, NIT Meghalaya (online, 9–13 November 2020).</li>
+            <li>ATAL FDP on Energy Engineering, NIT Silchar (online, 26–30 September 2020).</li>
+            <li>Short Term Course on Smart Electric Grids: Operations, Protection & Control, TEQIP-III (online, 14–18 September 2020).</li>
+            <li>Course on “Learn to Design Your Solar Home Systems”, Energy Swaraj Foundation with Mizoram University (online, 10–14 August 2020).</li>
+            <li>FDP on Quality and Quality Engineering, AEC & PSG College of Technology, TEQIP-III (3–7 December 2019).</li>
+            <li>Advanced Pedagogy & Digital Tool, IIT Kharagpur, TEQIP-III (1–5 July 2019).</li>
+            <li>FDP on Internet of Things, AEC & PSG College of Technology, TEQIP-III (6–10 May 2019).</li>
+            <li>FDP on Integration of Smart Grid and Renewable Energy Sources, AEC & PSG College of Technology, TEQIP (26–30 November 2018).</li>
+            <li>FDP on Recent Trends in Energy Sector (North-East focus), Royal Global University, AICTE-ISTE (18–23 June 2018).</li>
+            <li>Faculty Induction Workshop, IIT Kharagpur, TEQIP (6–10 February 2018).</li>
+            <li>ISTE Workshop on Electric Power Systems, IIT Kharagpur (10–15 July 2017).</li>
+            <li>ISTE Workshop on Control Systems, IIT Kharagpur (2–12 December 2014).</li>
+            <li>RISE-2014, Renewables in Science and Engineering, NIT Silchar, TEQIP (10–14 January 2014).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Dr. Soumya Samanta · Tezpur University · Last updated: December 2026
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tabpanel');
+
+    function activateTab(tabName, updateHash = true) {
+      const targetPanel = document.getElementById('panel-' + tabName);
+      if (!targetPanel) return;
+
+      tabs.forEach(btn => {
+        const selected = btn.dataset.tab === tabName;
+        btn.setAttribute('aria-selected', String(selected));
+      });
+      panels.forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'panel-' + tabName);
+      });
+
+      if (updateHash) {
+        history.replaceState(null, '', '#' + tabName);
+      }
+    }
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
+
+    window.addEventListener('hashchange', () => {
+      const hashTab = location.hash.replace('#', '');
+      if (hashTab) activateTab(hashTab, false);
+    });
+
+    const initialHash = location.hash.replace('#', '');
+    if (initialHash) activateTab(initialHash, false);
+
+    const filterButtons = document.querySelectorAll('.filters button');
+    const pubItems = document.querySelectorAll('#pubList li');
+
+    function applyPubFilter(filter) {
+      filterButtons.forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+      pubItems.forEach(item => {
+        item.style.display = item.dataset.type === filter ? '' : 'none';
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => applyPubFilter(btn.dataset.filter));
+    });
+
+    applyPubFilter('journal');
+  </script>
+</body>
+</html>
